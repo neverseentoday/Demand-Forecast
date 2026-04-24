@@ -1,0 +1,41 @@
+{
+    "sku": "Godrej_ExpertCreme_Black",
+    "city": "Mumbai",
+    "channel": "GT",
+    "period": [
+        "2025-10-01",
+        "2025-11-01"
+    ],
+    "issue for 2025-10-01": "Actual sales (105) show a 1.96% deviation from the forecast median (103.24). This deviation is likely due to the recent trend of increasing sales during the festival season.",
+    "hypotheses for 2025-10-01": [
+        {
+            "factor": "FestivalIndex",
+            "direction": "up",
+            "evidence": 0.2,
+            "confidence": 0.8
+        }
+    ],
+    "issue for 2025-11-01": "Actual sales (84) show a 25.45% deviation from the forecast median (112.71). This deviation is likely due to the recent trend of decreasing sales during the post-festival period.",
+    "hypotheses for 2025-11-01": [
+        {
+            "factor": "FestivalIndex",
+            "direction": "down",
+            "evidence": 0.2,
+            "confidence": 0.7
+        }
+    ],
+    "expected_forward_effects": [
+        {
+            "periods": [
+                "2025-12-01"
+            ],
+            "adjusted_forecast": {
+                "adjustment_p50": 119.23
+            },
+            "adjustment_pct": 15.5,
+            "effect": "spike",
+            "reason": "The recent trend of increasing sales during the festival season suggests that the next month's sales will also be higher, driven by the ongoing promotional activities and favorable FestivalIndex.",
+            "Confidence": 63.91
+        }
+    ]
+}

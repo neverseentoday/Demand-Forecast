@@ -1,0 +1,53 @@
+{
+    "sku": "Ezee_Detergent_500ml",
+    "city": "Bengaluru",
+    "channel": "GT",
+    "period": [
+        "2025-10-01",
+        "2025-11-01"
+    ],
+    "issue for 2025-10-01": "Actual sales (187) deviate positively from the forecast median (146.13) by 28.4% due to the presence of a festival (FestivalIndex=0.2) and a volume discount (VolumeDiscountFlag=true).",
+    "hypotheses for 2025-10-01": [
+        {
+            "factor": "FestivalIndex",
+            "direction": "up",
+            "evidence": 0.2,
+            "confidence": 0.8
+        },
+        {
+            "factor": "VolumeDiscountFlag",
+            "direction": "on",
+            "evidence": true,
+            "confidence": 0.7
+        }
+    ],
+    "issue for 2025-11-01": "Actual sales (114) deviate negatively from the forecast median (137.90) by 17.5% due to the absence of a festival (FestivalIndex=0.2) and a volume discount (VolumeDiscountFlag=false).",
+    "hypotheses for 2025-11-01": [
+        {
+            "factor": "FestivalIndex",
+            "direction": "off",
+            "evidence": 0.2,
+            "confidence": 0.6
+        },
+        {
+            "factor": "VolumeDiscountFlag",
+            "direction": "off",
+            "evidence": false,
+            "confidence": 0.5
+        }
+    ],
+    "expected_forward_effects": [
+        {
+            "periods": [
+                "2025-12-01"
+            ],
+            "adjusted_forecast": {
+                "adjustment_p50": 140.5
+            },
+            "adjustment_pct": 3.5,
+            "effect": "stabilize",
+            "reason": "The recent trend (0.09715639810426555) suggests a stabilization of sales, and the next-month forecast input indicates a similar pattern. Therefore, we adjust the last forecast month's p50 value to account for this trend.",
+            "Confidence": 70.41
+        }
+    ]
+}

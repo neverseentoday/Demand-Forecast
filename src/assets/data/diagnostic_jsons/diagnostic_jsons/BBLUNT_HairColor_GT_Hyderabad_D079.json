@@ -1,0 +1,53 @@
+{
+    "sku": "BBLUNT_HairColor",
+    "city": "Hyderabad",
+    "channel": "GT",
+    "period": [
+        "2025-10-01",
+        "2025-11-01"
+    ],
+    "issue for 2025-10-01": "Actual sales show a negative deviation (-100%) compared to the forecast median (p50). This deviation is likely due to the absence of promotional activities (PromoPct=0.0) and the low FestivalIndex (0.2) during this period.",
+    "hypotheses for 2025-10-01": [
+        {
+            "factor": "PromoPct",
+            "direction": "off",
+            "evidence": "0.0",
+            "confidence": 0.8
+        },
+        {
+            "factor": "FestivalIndex",
+            "direction": "low",
+            "evidence": "0.2",
+            "confidence": 0.7
+        }
+    ],
+    "issue for 2025-11-01": "Actual sales show a positive deviation (24.6%) compared to the forecast median (p50). This deviation is likely due to the presence of promotional activities (PromoPct=0.0) and the moderate FestivalIndex (0.2) during this period.",
+    "hypotheses for 2025-11-01": [
+        {
+            "factor": "PromoPct",
+            "direction": "on",
+            "evidence": "0.0",
+            "confidence": 0.9
+        },
+        {
+            "factor": "FestivalIndex",
+            "direction": "moderate",
+            "evidence": "0.2",
+            "confidence": 0.8
+        }
+    ],
+    "expected_forward_effects": [
+        {
+            "periods": [
+                "2025-12-01"
+            ],
+            "adjusted_forecast": {
+                "adjustment_p50": 105.0
+            },
+            "adjustment_pct": 10.0,
+            "effect": "spike",
+            "reason": "The next forecast month (2025-12-01) shows a high FestivalIndex (0.05) and promotional activities (PromoPct=0.0), which may lead to an increase in sales. Therefore, we adjust the forecast median (p50) upward by 10% to account for this effect.",
+            "Confidence": 62.76
+        }
+    ]
+}

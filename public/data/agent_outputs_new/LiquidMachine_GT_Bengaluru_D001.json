@@ -1,0 +1,113 @@
+{
+  "Item_id": "GoodKnight_LiquidMachine_GT_Bengaluru_D001",
+  "regressor_agent": [
+    {
+      "key_drivers": [
+        {
+          "driver": "Promotions",
+          "PromoPct": "0.1050165366038292",
+          "Months": "2023-08,2024-03",
+          "strength": 0.5,
+          "reason": "Volume discount periods have a positive impact on sales."
+        },
+        {
+          "driver": "Festivals",
+          "Festival_Flag": "1",
+          "Months": "2023-01,2023-03,2023-04,2023-05,2023-06,2023-07,2023-08,2023-09,2023-10,2023-11,2024-01,2024-03,2024-08,2024-10,2025-08",
+          "strength": 0.8,
+          "reason": "Festivals have a significant positive impact on sales."
+        },
+        {
+          "driver": "Volume Discounts",
+          "VolumeDiscountFlag": "true",
+          "Months": "2023-08,2024-03,2025-08",
+          "strength": 0.7,
+          "reason": "Volume discounts have a positive impact on sales."
+        },
+        {
+          "driver": "Offer Periods",
+          "OfferPeriodFlag": "false",
+          "Months": "2023-01,2023-02,2023-03,2023-04,2023-05,2023-06,2023-07,2023-08,2023-09,2023-10,2023-11,2024-01,2024-02,2024-03,2024-04,2024-05,2024-06,2024-07,2024-08,2024-09,2024-10,2024-11,2025-01,2025-02,2025-03,2025-04,2025-05,2025-06,2025-07,2025-08",
+          "strength": 0.3,
+          "reason": "Offer periods have a moderate positive impact on sales."
+        },
+        {
+          "driver": "Seasonality",
+          "Seasonality_Flag": "1",
+          "Months": "2023-01,2023-02,2023-03,2023-04,2023-05,2023-06,2023-07,2023-08,2023-09,2023-10,2023-11,2024-01,2024-02,2024-03,2024-04,2024-05,2024-06,2024-07,2024-08,2024-09,2024-10,2024-11,2025-01,2025-02,2025-03,2025-04,2025-05,2025-06,2025-07,2025-08",
+          "strength": 0.9,
+          "reason": "Seasonality has a significant positive impact on sales."
+        },
+        {
+          "driver": "Trend",
+          "Trend_Flag": "1",
+          "Months": "2023-01,2023-02,2023-03,2023-04,2023-05,2023-06,2023-07,2023-08,2023-09,2023-10,2023-11,2024-01,2024-02,2024-03,2024-04,2024-05,2024-06,2024-07,2024-08,2024-09,2024-10,2024-11,2025-01,2025-02,2025-03,2025-04,2025-05,2025-06,2025-07,2025-08",
+          "strength": 0.6,
+          "reason": "The trend is positive and stable."
+        },
+        {
+          "driver": "Anomalies",
+          "Month": "2023-12",
+          "event": "Spike",
+          "reason": "Christmas seasonality"
+        },
+        {
+          "driver": "Anomalies",
+          "Month": "2025-01",
+          "event": "Drop",
+          "reason": "New Year seasonality"
+        }
+      ],
+      "seasonality": "The demand peaks in January, March, April, May, June, July, August, September, October, and November due to festivals and seasonality.",
+      "trend_behavior": "The long-term trend is positive and stable, indicating an increasing demand over time.",
+      "anomalies": [
+        {
+          "Month": "2023-12",
+          "event": "Spike",
+          "reason": "Christmas seasonality"
+        },
+        {
+          "Month": "2025-01",
+          "event": "Drop",
+          "reason": "New Year seasonality"
+        }
+      ]
+    }
+  ],
+  "diagnosis_agent": [
+    {
+      "Month": "2025-10",
+      "Forecast": 188.06016378400523,
+      "Actual": 234,
+      "DeviationPct": 24.54,
+      "Type": "Under Forecasting",
+      "Likely_Drivers": [
+        "Festivals",
+        "Seasonality"
+      ],
+      "Reason": "Festivals and seasonality had a positive impact on sales."
+    },
+    {
+      "Month": "2025-11",
+      "Forecast": 134.67484979422068,
+      "Actual": 88,
+      "DeviationPct": 47.73,
+      "Type": "Under Forecasting",
+      "Likely_Drivers": [
+        "Festivals",
+        "Seasonality"
+      ],
+      "Reason": "Festivals and seasonality had a positive impact on sales."
+    }
+  ],
+  "adjustment_agent": [
+    {
+      "Month": "2025-12",
+      "Original_Forecast": 144,
+      "Adjusted_Forecast": 162,
+      "Adjustment_Type": "Increase",
+      "Confidence_Score": 0.85,
+      "Reason": "Festivals and seasonality had a positive impact on sales, and the recent deviation pattern suggests an under-forecasting trend."
+    }
+  ]
+}

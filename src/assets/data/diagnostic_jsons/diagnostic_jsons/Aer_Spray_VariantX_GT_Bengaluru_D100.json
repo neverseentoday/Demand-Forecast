@@ -1,0 +1,53 @@
+{
+    "sku": "Aer_Spray_VariantX",
+    "city": "Bengaluru",
+    "channel": "GT",
+    "period": [
+        "2025-10-01",
+        "2025-11-01"
+    ],
+    "issue for 2025-10-01": "Actual sales deviate positively by 33.33% from forecast median (p50) due to high FestivalIndex (0.2) and lack of VolumeDiscountFlag.",
+    "hypotheses for 2025-10-01": [
+        {
+            "factor": "FestivalIndex",
+            "direction": "up",
+            "evidence": 0.2,
+            "confidence": 0.8
+        },
+        {
+            "factor": "VolumeDiscountFlag",
+            "direction": "off",
+            "evidence": false,
+            "confidence": 0.6
+        }
+    ],
+    "issue for 2025-11-01": "Actual sales deviate negatively by 62.07% from forecast median (p50) due to low FestivalIndex (0.2) and lack of VolumeDiscountFlag.",
+    "hypotheses for 2025-11-01": [
+        {
+            "factor": "FestivalIndex",
+            "direction": "down",
+            "evidence": 0.2,
+            "confidence": 0.8
+        },
+        {
+            "factor": "VolumeDiscountFlag",
+            "direction": "off",
+            "evidence": false,
+            "confidence": 0.6
+        }
+    ],
+    "expected_forward_effects": [
+        {
+            "periods": [
+                "2025-12-01"
+            ],
+            "adjusted_forecast": {
+                "adjustment_p50": 125.0
+            },
+            "adjustment_pct": 3.5,
+            "effect": "dip",
+            "reason": "The recent trend of low sales (0.7215) and low FestivalIndex (0.05) in the next forecast month (2025-12-01) suggests a dip in sales. Adjusting the forecast median (p50) by 3.5% to 125.0 to account for this trend.",
+            "Confidence": 95.85
+        }
+    ]
+}

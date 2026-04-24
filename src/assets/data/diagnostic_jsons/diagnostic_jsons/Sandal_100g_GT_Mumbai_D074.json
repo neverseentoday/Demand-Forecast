@@ -1,0 +1,41 @@
+{
+    "sku": "GodrejNo1_Sandal_100g",
+    "city": "Mumbai",
+    "channel": "GT",
+    "period": [
+        "2025-10-01",
+        "2025-11-01"
+    ],
+    "issue for 2025-10-01": "Actual sales (151) deviate negatively from the forecast median (159.9242485564395) by 5.5%.",
+    "hypotheses for 2025-10-01": [
+        {
+            "factor": "FestivalIndex",
+            "direction": "down",
+            "evidence": 0.2,
+            "confidence": 0.7
+        }
+    ],
+    "issue for 2025-11-01": "Actual sales (149) deviate negatively from the forecast median (160.30432236343304) by 7.1%.",
+    "hypotheses for 2025-11-01": [
+        {
+            "factor": "FestivalIndex",
+            "direction": "down",
+            "evidence": 0.2,
+            "confidence": 0.7
+        }
+    ],
+    "expected_forward_effects": [
+        {
+            "periods": [
+                "2025-12-01"
+            ],
+            "adjusted_forecast": {
+                "adjustment_p50": 163.1234567890123
+            },
+            "adjustment_pct": 2.5,
+            "effect": "spike",
+            "reason": "The recent trend of negative deviations from forecast median is expected to continue due to the upcoming festival season, which historically drives sales up.",
+            "Confidence": 83.94
+        }
+    ]
+}

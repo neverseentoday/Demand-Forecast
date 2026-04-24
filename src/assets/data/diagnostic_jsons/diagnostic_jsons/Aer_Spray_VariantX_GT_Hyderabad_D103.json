@@ -1,0 +1,41 @@
+{
+    "sku": "Aer_Spray_VariantX",
+    "city": "Hyderabad",
+    "channel": "GT",
+    "period": [
+        "2025-10-01",
+        "2025-11-01"
+    ],
+    "issue for 2025-10-01": "Actual sales (71) show a negative deviation (-20.2%) compared to the forecast median (p50=88.27). This deviation is likely due to the recent trend of decreasing sales.",
+    "hypotheses for 2025-10-01": [
+        {
+            "factor": "FestivalIndex",
+            "direction": "down",
+            "evidence": 0.2,
+            "confidence": 0.7
+        }
+    ],
+    "issue for 2025-11-01": "Actual sales (81) show a negative deviation (-21.4%) compared to the forecast median (p50=103.68). This deviation is likely due to the recent trend of decreasing sales.",
+    "hypotheses for 2025-11-01": [
+        {
+            "factor": "FestivalIndex",
+            "direction": "down",
+            "evidence": 0.2,
+            "confidence": 0.7
+        }
+    ],
+    "expected_forward_effects": [
+        {
+            "periods": [
+                "2025-12-01"
+            ],
+            "adjusted_forecast": {
+                "adjustment_p50": 114.23
+            },
+            "adjustment_pct": 2.5,
+            "effect": "stabilize",
+            "reason": "The recent trend of decreasing sales is expected to stabilize in the next month, with a slight increase in sales due to the upcoming festival season.",
+            "Confidence": 96.26
+        }
+    ]
+}

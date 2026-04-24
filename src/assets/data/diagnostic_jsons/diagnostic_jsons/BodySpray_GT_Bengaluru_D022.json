@@ -1,0 +1,41 @@
+{
+    "sku": "Cinthol_BodySpray",
+    "city": "Bengaluru",
+    "channel": "GT",
+    "period": [
+        "2025-10-01",
+        "2025-11-01"
+    ],
+    "issue for 2025-10-01": "Actual sales (207) show a 36.1% positive deviation from the forecast median (152.26). This deviation is likely due to the 0.2 FestivalIndex, which has a positive correlation with sales.",
+    "hypotheses for 2025-10-01": [
+        {
+            "factor": "FestivalIndex",
+            "direction": "up",
+            "evidence": 0.2,
+            "confidence": 0.8
+        }
+    ],
+    "issue for 2025-11-01": "Actual sales (144) show a 4.4% negative deviation from the forecast median (150.69). This deviation is likely due to the absence of promotions (PromoPct=0.0), which have a positive correlation with sales.",
+    "hypotheses for 2025-11-01": [
+        {
+            "factor": "PromoPct",
+            "direction": "off",
+            "evidence": 0.0,
+            "confidence": 0.7
+        }
+    ],
+    "expected_forward_effects": [
+        {
+            "periods": [
+                "2025-12-01"
+            ],
+            "adjusted_forecast": {
+                "adjustment_p50": 184.21
+            },
+            "adjustment_pct": 5.5,
+            "effect": "stabilize",
+            "reason": "The recent trend of positive deviations in sales is likely due to the recurring FestivalIndex, which will continue to positively impact sales in the next forecast month.",
+            "Confidence": 63.1
+        }
+    ]
+}

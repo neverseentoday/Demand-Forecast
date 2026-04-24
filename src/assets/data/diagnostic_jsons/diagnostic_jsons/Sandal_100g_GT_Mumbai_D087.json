@@ -1,0 +1,47 @@
+{
+    "sku": "GodrejNo1_Sandal_100g",
+    "city": "Mumbai",
+    "channel": "GT",
+    "period": [
+        "2025-10-01",
+        "2025-11-01"
+    ],
+    "issue for 2025-10-01": "Actual sales (203) show a positive deviation of 50.37% compared to the forecast median (134.75). This deviation is likely due to the FestivalIndex (0.2) and OfferPeriodFlag (false) being in favor of higher sales.",
+    "hypotheses for 2025-10-01": [
+        {
+            "factor": "FestivalIndex",
+            "direction": "up",
+            "evidence": 0.2,
+            "confidence": 0.8
+        },
+        {
+            "factor": "OfferPeriodFlag",
+            "direction": "on",
+            "evidence": false,
+            "confidence": 0.6
+        }
+    ],
+    "issue for 2025-11-01": "Actual sales (107) show a negative deviation of -27.35% compared to the forecast median (147.60). This deviation is likely due to the PromoPct (0.1825) being unfavorable for sales.",
+    "hypotheses for 2025-11-01": [
+        {
+            "factor": "PromoPct",
+            "direction": "down",
+            "evidence": 0.1825,
+            "confidence": 0.9
+        }
+    ],
+    "expected_forward_effects": [
+        {
+            "periods": [
+                "2025-12-01"
+            ],
+            "adjusted_forecast": {
+                "adjustment_p50": 143.21
+            },
+            "adjustment_pct": 2.5,
+            "effect": "stabilize",
+            "reason": "The recent trend of sales stabilization and the absence of significant changes in regressors suggest a minor adjustment to the forecast.",
+            "Confidence": 97.93
+        }
+    ]
+}

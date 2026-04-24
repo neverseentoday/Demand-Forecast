@@ -1,0 +1,41 @@
+{
+    "sku": "Aer_Spray_VariantX",
+    "city": "Bengaluru",
+    "channel": "GT",
+    "period": [
+        "2025-10-01",
+        "2025-11-01"
+    ],
+    "issue for 2025-10-01": "Actual sales (83) show a 34.4% deviation from the forecast median (p50) of 125.80324394816397. This deviation is likely due to the recent trend of increasing sales during the festival season.",
+    "hypotheses for 2025-10-01": [
+        {
+            "factor": "FestivalIndex",
+            "direction": "up",
+            "evidence": 0.2,
+            "confidence": 0.7
+        }
+    ],
+    "issue for 2025-11-01": "Actual sales (8) show a 93.9% deviation from the forecast median (p50) of 132.5803832073263. This deviation is likely due to the recent trend of decreasing sales during the off-season.",
+    "hypotheses for 2025-11-01": [
+        {
+            "factor": "OfferPeriodFlag",
+            "direction": "off",
+            "evidence": false,
+            "confidence": 0.8
+        }
+    ],
+    "expected_forward_effects": [
+        {
+            "periods": [
+                "2025-12-01"
+            ],
+            "adjusted_forecast": {
+                "adjustment_p50": 130.0
+            },
+            "adjustment_pct": 2.5,
+            "effect": "stabilize",
+            "reason": "The recent trend of increasing sales during the festival season is expected to continue, and the adjusted forecast takes this into account.",
+            "Confidence": 89.26
+        }
+    ]
+}

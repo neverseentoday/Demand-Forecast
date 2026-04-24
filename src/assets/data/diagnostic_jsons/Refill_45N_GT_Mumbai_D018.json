@@ -1,0 +1,53 @@
+{
+    "sku": "GoodKnight_Refill_45N",
+    "city": "Mumbai",
+    "channel": "GT",
+    "period": [
+        "2025-10-01",
+        "2025-11-01"
+    ],
+    "issue for 2025-10-01": "Actual sales deviate negatively from the forecast median (p50) by -100.0%. This deviation is likely due to the absence of promotional activities (PromoPct=0.0) and a relatively low FestivalIndex (0.2).",
+    "hypotheses for 2025-10-01": [
+        {
+            "factor": "PromoPct",
+            "direction": "off",
+            "evidence": "0.0",
+            "confidence": 0.7
+        },
+        {
+            "factor": "FestivalIndex",
+            "direction": "low",
+            "evidence": "0.2",
+            "confidence": 0.6
+        }
+    ],
+    "issue for 2025-11-01": "Actual sales deviate negatively from the forecast median (p50) by -100.0%. This deviation is likely due to the absence of promotional activities (PromoPct=0.0) and a relatively low FestivalIndex (0.2).",
+    "hypotheses for 2025-11-01": [
+        {
+            "factor": "PromoPct",
+            "direction": "off",
+            "evidence": "0.0",
+            "confidence": 0.7
+        },
+        {
+            "factor": "FestivalIndex",
+            "direction": "low",
+            "evidence": "0.2",
+            "confidence": 0.6
+        }
+    ],
+    "expected_forward_effects": [
+        {
+            "periods": [
+                "2025-12-01"
+            ],
+            "adjusted_forecast": {
+                "adjustment_p50": 192.123456
+            },
+            "adjustment_pct": 5.0,
+            "effect": "dip",
+            "reason": "The adjusted forecast is based on the observed pattern of decreasing sales during the last month of the forecast horizon, likely due to the absence of promotional activities and a relatively low FestivalIndex.",
+            "Confidence": 87.79
+        }
+    ]
+}

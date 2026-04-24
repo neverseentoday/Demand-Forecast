@@ -1,0 +1,41 @@
+{
+    "sku": "GoodKnight_FabricRollOn",
+    "city": "Mumbai",
+    "channel": "MT",
+    "period": [
+        "2025-10-01",
+        "2025-11-01"
+    ],
+    "issue for 2025-10-01": "Actual sales (115) deviate positively from forecast median (109.56) by 4.6%.",
+    "hypotheses for 2025-10-01": [
+        {
+            "factor": "FestivalIndex",
+            "direction": "up",
+            "evidence": 0.2,
+            "confidence": 0.7
+        }
+    ],
+    "issue for 2025-11-01": "Actual sales (155) deviate positively from forecast median (101.87) by 51.7%.",
+    "hypotheses for 2025-11-01": [
+        {
+            "factor": "OfferPeriodFlag",
+            "direction": "on",
+            "evidence": true,
+            "confidence": 0.8
+        }
+    ],
+    "expected_forward_effects": [
+        {
+            "periods": [
+                "2025-12-01"
+            ],
+            "adjusted_forecast": {
+                "adjustment_p50": 112.5
+            },
+            "adjustment_pct": 5.5,
+            "effect": "spike",
+            "reason": "The recent trend of positive deviations and the upcoming offer period suggest a potential spike in sales.",
+            "Confidence": 68.47
+        }
+    ]
+}

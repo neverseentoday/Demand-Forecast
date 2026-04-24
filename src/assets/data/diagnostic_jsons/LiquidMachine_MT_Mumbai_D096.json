@@ -1,0 +1,53 @@
+{
+    "sku": "GoodKnight_LiquidMachine",
+    "city": "Mumbai",
+    "channel": "MT",
+    "period": [
+        "2025-10-01",
+        "2025-11-01"
+    ],
+    "issue for 2025-10-01": "Actual sales (91) show a -38.7% deviation from the forecast median (148.16). This deviation is likely due to the recent trend (-0.006) and the absence of promotional activities.",
+    "hypotheses for 2025-10-01": [
+        {
+            "factor": "Trend",
+            "direction": "down",
+            "evidence": -0.006,
+            "confidence": 0.8
+        },
+        {
+            "factor": "PromoPct",
+            "direction": "off",
+            "evidence": 0.0,
+            "confidence": 0.6
+        }
+    ],
+    "issue for 2025-11-01": "Actual sales (382) show a 152.3% deviation from the forecast median (151.84). This deviation is likely due to the recent offer-driven spikes and the increased FestivalIndex.",
+    "hypotheses for 2025-11-01": [
+        {
+            "factor": "OfferPeriodFlag",
+            "direction": "on",
+            "evidence": 0.218,
+            "confidence": 0.9
+        },
+        {
+            "factor": "FestivalIndex",
+            "direction": "up",
+            "evidence": 0.2,
+            "confidence": 0.8
+        }
+    ],
+    "expected_forward_effects": [
+        {
+            "periods": [
+                "2025-12-01"
+            ],
+            "adjusted_forecast": {
+                "adjustment_p50": 143.21
+            },
+            "adjustment_pct": 3.5,
+            "effect": "stabilize",
+            "reason": "The recent offer-driven spikes and increased FestivalIndex are expected to stabilize in the next forecast month, leading to a minor adjustment in the forecast median.",
+            "Confidence": 70.39
+        }
+    ]
+}

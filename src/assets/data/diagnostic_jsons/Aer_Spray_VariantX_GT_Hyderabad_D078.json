@@ -1,0 +1,53 @@
+{
+    "sku": "Aer_Spray_VariantX",
+    "city": "Hyderabad",
+    "channel": "GT",
+    "period": [
+        "2025-10-01",
+        "2025-11-01"
+    ],
+    "issue for 2025-10-01": "Actual sales (39) show a negative deviation (-71.1%) compared to the forecast median (135.58). This deviation is likely due to the absence of promotional activities (PromoPct=0.0) and a low FestivalIndex (0.2).",
+    "hypotheses for 2025-10-01": [
+        {
+            "factor": "PromoPct",
+            "direction": "off",
+            "evidence": 0.0,
+            "confidence": 0.8
+        },
+        {
+            "factor": "FestivalIndex",
+            "direction": "low",
+            "evidence": 0.2,
+            "confidence": 0.7
+        }
+    ],
+    "issue for 2025-11-01": "Actual sales (121) show a negative deviation (-6.6%) compared to the forecast median (129.69). This deviation is likely due to the absence of promotional activities (PromoPct=0.0) and a low FestivalIndex (0.2).",
+    "hypotheses for 2025-11-01": [
+        {
+            "factor": "PromoPct",
+            "direction": "off",
+            "evidence": 0.0,
+            "confidence": 0.8
+        },
+        {
+            "factor": "FestivalIndex",
+            "direction": "low",
+            "evidence": 0.2,
+            "confidence": 0.7
+        }
+    ],
+    "expected_forward_effects": [
+        {
+            "periods": [
+                "2025-12-01"
+            ],
+            "adjusted_forecast": {
+                "adjustment_p50": 134.12
+            },
+            "adjustment_pct": 1.1,
+            "effect": "stabilize",
+            "reason": "The absence of promotional activities (PromoPct=0.0) and a low FestivalIndex (0.05) in the next forecast month (2025-12-01) suggest that sales will stabilize around the forecast median.",
+            "Confidence": 68.71
+        }
+    ]
+}

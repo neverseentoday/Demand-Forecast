@@ -1,0 +1,53 @@
+{
+    "sku": "Godrej_ExpertCreme_Black",
+    "city": "Mumbai",
+    "channel": "GT",
+    "period": [
+        "2025-10-01",
+        "2025-11-01"
+    ],
+    "issue for 2025-10-01": "Actual sales (98) show a 8.5% negative deviation from the forecast median (107.59). This deviation is likely due to the recent trend of lower sales (correlation with sales: -0.06694931828538767) and the absence of promotions (PromoPct: 0.0).",
+    "hypotheses for 2025-10-01": [
+        {
+            "factor": "Price",
+            "direction": "off",
+            "evidence": 72.50548474196174,
+            "confidence": 0.5
+        },
+        {
+            "factor": "FestivalIndex",
+            "direction": "on",
+            "evidence": 0.2,
+            "confidence": 0.3
+        }
+    ],
+    "issue for 2025-11-01": "Actual sales (47) show a 58.8% negative deviation from the forecast median (114.08). This deviation is likely due to the recent trend of lower sales (correlation with sales: -0.06694931828538767) and the absence of promotions (PromoPct: 0.0).",
+    "hypotheses for 2025-11-01": [
+        {
+            "factor": "Price",
+            "direction": "off",
+            "evidence": 72.50548474196174,
+            "confidence": 0.5
+        },
+        {
+            "factor": "FestivalIndex",
+            "direction": "on",
+            "evidence": 0.2,
+            "confidence": 0.3
+        }
+    ],
+    "expected_forward_effects": [
+        {
+            "periods": [
+                "2025-12-01"
+            ],
+            "adjusted_forecast": {
+                "adjustment_p50": 126.45
+            },
+            "adjustment_pct": 2.5,
+            "effect": "stabilize",
+            "reason": "The recent trend of lower sales is expected to stabilize in the next month, and the absence of promotions is unlikely to have a significant impact.",
+            "Confidence": 68.19
+        }
+    ]
+}

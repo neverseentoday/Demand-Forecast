@@ -1,0 +1,41 @@
+{
+    "sku": "GoodKnight_LiquidMachine",
+    "city": "Mumbai",
+    "channel": "MT",
+    "period": [
+        "2025-10-01",
+        "2025-11-01"
+    ],
+    "issue for 2025-10-01": "Actual sales deviate positively by 72.22% from the forecast median (p50) due to the recent trend of increasing sales during festivals.",
+    "hypotheses for 2025-10-01": [
+        {
+            "factor": "FestivalIndex",
+            "direction": "up",
+            "evidence": 0.2,
+            "confidence": 0.8
+        }
+    ],
+    "issue for 2025-11-01": "Actual sales deviate positively by 146.46% from the forecast median (p50) due to the recent trend of increasing sales during festivals.",
+    "hypotheses for 2025-11-01": [
+        {
+            "factor": "FestivalIndex",
+            "direction": "up",
+            "evidence": 0.2,
+            "confidence": 0.8
+        }
+    ],
+    "expected_forward_effects": [
+        {
+            "periods": [
+                "2025-12-01"
+            ],
+            "adjusted_forecast": {
+                "adjustment_p50": 140.0
+            },
+            "adjustment_pct": 15.0,
+            "effect": "stabilize",
+            "reason": "The recent trend of increasing sales during festivals is expected to continue, and the adjusted forecast takes this into account.",
+            "Confidence": 84.35
+        }
+    ]
+}

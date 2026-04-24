@@ -1,0 +1,53 @@
+{
+    "sku": "Godrej_ExpertCreme_Black",
+    "city": "Mumbai",
+    "channel": "GT",
+    "period": [
+        "2025-10-01",
+        "2025-11-01"
+    ],
+    "issue for 2025-10-01": "Actual sales deviate negatively from the forecast median by 12.26% due to the absence of promotions and festivals.",
+    "hypotheses for 2025-10-01": [
+        {
+            "factor": "PromoPct",
+            "direction": "off",
+            "evidence": 0.0,
+            "confidence": 0.8
+        },
+        {
+            "factor": "FestivalIndex",
+            "direction": "off",
+            "evidence": 0.2,
+            "confidence": 0.7
+        }
+    ],
+    "issue for 2025-11-01": "Actual sales deviate negatively from the forecast median by 37.24% due to the absence of promotions and festivals.",
+    "hypotheses for 2025-11-01": [
+        {
+            "factor": "PromoPct",
+            "direction": "off",
+            "evidence": 0.0,
+            "confidence": 0.8
+        },
+        {
+            "factor": "FestivalIndex",
+            "direction": "off",
+            "evidence": 0.2,
+            "confidence": 0.7
+        }
+    ],
+    "expected_forward_effects": [
+        {
+            "periods": [
+                "2025-12-01"
+            ],
+            "adjusted_forecast": {
+                "adjustment_p50": 114.14708631328752
+            },
+            "adjustment_pct": 0.5,
+            "effect": "stabilize",
+            "reason": "The absence of promotions and festivals in the next month is expected to stabilize sales, so the forecast is adjusted to reflect this.",
+            "Confidence": 66.09
+        }
+    ]
+}

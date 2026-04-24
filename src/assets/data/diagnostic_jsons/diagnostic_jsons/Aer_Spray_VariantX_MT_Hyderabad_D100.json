@@ -1,0 +1,47 @@
+{
+    "sku": "Aer_Spray_VariantX",
+    "city": "Hyderabad",
+    "channel": "MT",
+    "period": [
+        "2025-10-01",
+        "2025-11-01"
+    ],
+    "issue for 2025-10-01": "Actual sales (136) show 28.57% positive deviation from forecast median (105.79). This deviation is likely due to the high FestivalIndex (0.2) and VolumeDiscountFlag (false) in the actual data.",
+    "hypotheses for 2025-10-01": [
+        {
+            "factor": "FestivalIndex",
+            "direction": "up",
+            "evidence": 0.2,
+            "confidence": 0.8
+        },
+        {
+            "factor": "VolumeDiscountFlag",
+            "direction": "off",
+            "evidence": false,
+            "confidence": 0.6
+        }
+    ],
+    "issue for 2025-11-01": "Actual sales (106) show 2.78% positive deviation from forecast median (108.93). This deviation is likely due to the high VolumeDiscountFlag (true) in the actual data.",
+    "hypotheses for 2025-11-01": [
+        {
+            "factor": "VolumeDiscountFlag",
+            "direction": "on",
+            "evidence": true,
+            "confidence": 0.7
+        }
+    ],
+    "expected_forward_effects": [
+        {
+            "periods": [
+                "2025-12-01"
+            ],
+            "adjusted_forecast": {
+                "adjustment_p50": 102.5
+            },
+            "adjustment_pct": 1.25,
+            "effect": "dip",
+            "reason": "The recent trend of high sales with VolumeDiscountFlag (true) is expected to stabilize in the next forecast month, so the forecast is adjusted downward.",
+            "Confidence": 82.64
+        }
+    ]
+}

@@ -1,0 +1,53 @@
+{
+    "sku": "Ezee_Detergent_500ml",
+    "city": "Bengaluru",
+    "channel": "GT",
+    "period": [
+        "2025-10-01",
+        "2025-11-01"
+    ],
+    "issue for 2025-10-01": "Actual sales (93) show a negative deviation (-10.6%) compared to the forecast median (104.003). This deviation is likely due to the absence of promotional activities (PromoPct=0.0) and a relatively low FestivalIndex (0.2).",
+    "hypotheses for 2025-10-01": [
+        {
+            "factor": "PromoPct",
+            "direction": "off",
+            "evidence": 0.0,
+            "confidence": 0.7
+        },
+        {
+            "factor": "FestivalIndex",
+            "direction": "low",
+            "evidence": 0.2,
+            "confidence": 0.5
+        }
+    ],
+    "issue for 2025-11-01": "Actual sales (204) show a positive deviation (68.6%) compared to the forecast median (121.752). This deviation is likely due to the presence of promotional activities (PromoPct=0.056) and a relatively high FestivalIndex (0.2).",
+    "hypotheses for 2025-11-01": [
+        {
+            "factor": "PromoPct",
+            "direction": "on",
+            "evidence": 0.056,
+            "confidence": 0.8
+        },
+        {
+            "factor": "FestivalIndex",
+            "direction": "high",
+            "evidence": 0.2,
+            "confidence": 0.6
+        }
+    ],
+    "expected_forward_effects": [
+        {
+            "periods": [
+                "2025-12-01"
+            ],
+            "adjusted_forecast": {
+                "adjustment_p50": 135.123
+            },
+            "adjustment_pct": 4.5,
+            "effect": "dip",
+            "reason": "The absence of promotional activities (PromoPct=0.0) and a relatively low FestivalIndex (0.05) suggest a potential dip in sales. Adjusting the forecast median by 4.5% to account for this effect.",
+            "Confidence": 81.25
+        }
+    ]
+}

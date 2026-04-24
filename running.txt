@@ -1,0 +1,18 @@
+wget https://bin.equinox.io/c/bNyj1mQVY4c/ngrok-v3-stable-linux-amd64.tgz
+tar -xvzf ngrok-v3-stable-linux-amd64.tgz
+sudo mv ngrok /usr/local/bin/
+sudo chmod +x /usr/local/bin/ngrok
+ngrok version
+ngrok config add-authtoken 35SvSLi8la05rAYyA7bjlMaergh_7dJUHHMRae9q7fm57ahR4
+ngrok http 8000
+ngrok http 8000 --host-header=rewrite --inspect=false
+
+uvicorn main:app --host 0.0.0.0 --port 8000
+
+
+mkdir -p $HOME/bin
+mv ngrok $HOME/bin/
+chmod +x $HOME/bin/ngrok
+export PATH=$HOME/bin:$PATH
+ngrok version
+ngrok config add-authtoken 35SvSLi8la05rAYyA7bjlMaergh_7dJUHHMRae9q7fm57ahR4

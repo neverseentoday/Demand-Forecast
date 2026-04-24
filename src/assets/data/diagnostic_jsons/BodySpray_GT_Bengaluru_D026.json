@@ -1,0 +1,41 @@
+{
+    "sku": "Cinthol_BodySpray",
+    "city": "Bengaluru",
+    "channel": "GT",
+    "period": [
+        "2025-10-01",
+        "2025-11-01"
+    ],
+    "issue for 2025-10-01": "Actual sales (171) deviate positively from forecast median (149.85) by 13.6% due to a FestivalIndex of 0.2.",
+    "hypotheses for 2025-10-01": [
+        {
+            "factor": "FestivalIndex",
+            "direction": "up",
+            "evidence": 0.2,
+            "confidence": 0.8
+        }
+    ],
+    "issue for 2025-11-01": "Actual sales (139) deviate negatively from forecast median (150.45) by 7.6% due to a PromoPct of 0.062615946845934.",
+    "hypotheses for 2025-11-01": [
+        {
+            "factor": "PromoPct",
+            "direction": "down",
+            "evidence": 0.062615946845934,
+            "confidence": 0.7
+        }
+    ],
+    "expected_forward_effects": [
+        {
+            "periods": [
+                "2025-12-01"
+            ],
+            "adjusted_forecast": {
+                "adjustment_p50": 176.80997890022394
+            },
+            "adjustment_pct": 0.5,
+            "effect": "stabilize",
+            "reason": "The recent trend of stabilization in sales is expected to continue, with the adjusted forecast reflecting a slight increase in sales due to the upcoming festival season.",
+            "Confidence": 84.83
+        }
+    ]
+}
