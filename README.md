@@ -10,9 +10,17 @@ An intelligent, agent-driven demand forecasting platform built to bridge the gap
     - **Interactive Anomaly Detection**: Detailed tooltips on the sales chart reveal the "Why" behind every statistical anomaly, including specific reasons, deviation percentages, and Z-scores.
 - **Strategic Workflow**:
     1. **Status Quo**: Baseline performance review and historical trend analysis.
-    2. **Regressor**: Examination of external drivers and quantified evidence.
-    3. **Diagnosis**: Root cause analysis of historical deviations.
-    4. **Adjustment**: Human-in-the-loop forecast overrides for specialized market knowledge.
+       <img width="1917" height="981" alt="image" src="https://github.com/user-attachments/assets/249711fc-c46d-4606-9c99-428ea4506385" />
+
+    3. **Regressor**: Examination of external drivers and quantified evidence.
+       <img width="1917" height="977" alt="image" src="https://github.com/user-attachments/assets/d8ef3f19-f197-422e-8889-c92d58edd661" />
+
+    5. **Diagnosis**: Root cause analysis of historical deviations.
+       <img width="1917" height="977" alt="image" src="https://github.com/user-attachments/assets/b754a899-7220-45fc-9b4c-5efc567e3b21" />
+
+    7. **Adjustment**: Human-in-the-loop forecast overrides for specialized market knowledge.
+       <img width="1917" height="977" alt="image" src="https://github.com/user-attachments/assets/3d7b3195-5684-4db4-a2ee-c2578e6bab5c" />
+
 - **Dynamic Filtering**: Multi-dimensional filtering by SKU, Channel, City, and Distributor with cascading options.
 
 ## 🛠 Tech Stack
