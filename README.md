@@ -1,16 +1,57 @@
-# React + Vite
+# Multi-Agent Demand Forecasting Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+An intelligent, agent-driven demand forecasting platform built to bridge the gap between statistical models and real-world market signals. This dashboard provides a transparent, evidence-backed forecasting workflow powered by a multi-agent backend architecture.
 
-Currently, two official plugins are available:
+## 🚀 Key Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **36-Month Unified Timeline**: Seamless visualization of 33 months of historical data merged with 2+ months of forecasted demand.
+- **Agentic Insights**: 
+    - **Regressor Agent**: Analyzes external signals (competitor pricing, weather, social trends) to explain demand spikes and dips.
+    - **Interactive Anomaly Detection**: Detailed tooltips on the sales chart reveal the "Why" behind every statistical anomaly, including specific reasons, deviation percentages, and Z-scores.
+- **Strategic Workflow**:
+    1. **Status Quo**: Baseline performance review and historical trend analysis.
+    2. **Regressor**: Examination of external drivers and quantified evidence.
+    3. **Diagnosis**: Root cause analysis of historical deviations.
+    4. **Adjustment**: Human-in-the-loop forecast overrides for specialized market knowledge.
+- **Dynamic Filtering**: Multi-dimensional filtering by SKU, Channel, City, and Distributor with cascading options.
 
-## React Compiler
+## 🛠 Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Frontend**: React 19, Vite, Recharts, PapaParse, Lucide React.
+- **Backend**: FastAPI (SageMaker hosted), Python.
+- **Styling**: Vanilla CSS with a premium glassmorphism aesthetic.
 
-## Expanding the ESLint configuration
+## 📦 Getting Started
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Prerequisites
+- Node.js (v18+)
+- npm or yarn
+
+### Installation
+1. Clone the repository:
+   ```bash
+   git clone <repository-url>
+   cd Demand-forecasting-UI
+   ```
+
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+
+3. Configure Environment:
+   Ensure the `NGROK_URL` in the components points to the active SageMaker backend instance.
+
+4. Run the development server:
+   ```bash
+   npm run dev
+   ```
+
+## 📂 Project Structure
+
+- `src/components/Steps/`: Core workflow components (StatusQuo, Regressor, etc.).
+- `src/components/Charts/`: Custom Recharts implementations (DriverSalesChart).
+- `public/data/`: Local fallback datasets (Note: Production uses API).
+
+## 📄 License
+Internal / Proprietary
