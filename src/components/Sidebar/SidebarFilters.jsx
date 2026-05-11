@@ -2,6 +2,8 @@ import React, { useState, useEffect } from "react";
 import Papa from "papaparse";
 import "./SidebarFilters.css";
 
+const NGROK_URL = "https://reverend-promoter-scolding.ngrok-free.dev";
+
 export default function SidebarFilters({ onFilterChange }) {
   const [data, setData] = useState([]);
   const [filters, setFilters] = useState({
@@ -11,7 +13,7 @@ export default function SidebarFilters({ onFilterChange }) {
     City: "ALL",
   });
 
-  // Load CSV file from public/data folder
+  //oad CSV file from public/data folder
   useEffect(() => {
     Papa.parse(`${import.meta.env.BASE_URL}data/dataset_full_data.csv`, {
       download: true,
@@ -23,6 +25,31 @@ export default function SidebarFilters({ onFilterChange }) {
       error: (err) => console.error("CSV Load Error:", err),
     });
   }, []);
+  // useEffect(() => {
+  //   const fetchData = async () => {
+  //     try {
+  //       const res = await fetch(`${NGROK_URL}/get_past_months_csv`, {
+  //         headers: { "ngrok-skip-browser-warning": "true" },
+  //       });
+
+  //       if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+  //       const apiData = await res.json();
+
+  //       const rows = apiData.map((r) => ({
+  //         ...r,
+  //         SKU: r.Item_id?.split("_")[0] || r.Item_id
+  //       }));
+
+  //       setData(rows);
+  //     } catch (err) {
+  //       console.error("API Load Error:", err);
+  //       setData([]); // safe fallback
+  //     }
+  //   };
+
+  //   fetchData();
+  // }, []);
 
   // Filter options cascade like Streamlit
   const getSKUOptions = () => ["ALL", ...Array.from(new Set(data.map((d) => d.SKU)))];

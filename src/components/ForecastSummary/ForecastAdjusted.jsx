@@ -15,11 +15,11 @@ export default function ForecastAdjusted() {
   const [selectedDate, setSelectedDate] = useState(null);
   const [isExpanded, setIsExpanded] = useState(false);
   const [isChatOpen, setIsChatOpen] = useState(false);
-  const NGROK_URL = "https://unescaped-tiresomely-doreatha.ngrok-free.dev"
+  const NGROK_URL = "https://reverend-promoter-scolding.ngrok-free.dev";
 
-    const toggleExpand = () => {
+  const toggleExpand = () => {
     setIsExpanded(!isExpanded);
-    };
+  };
 
   // useEffect(() => {
   //   fetch("data/sample_output.csv") // ✅ Path to your CSV file
@@ -82,40 +82,40 @@ export default function ForecastAdjusted() {
     setFiltered(filteredRows);
   }, [search, data]);
 
-    const handleRowClick = (item) => { 
-        if (selectedItem === null) { 
-            setSelectedItem(item.ITEM_ID); 
-            setSelectedChannel(item.Channel)
-            setSelectedCity(item.City)
-            setSelectedDistributor(item.Distributor)
-            setSelectedSKU(item.SKU)
-            setSelectedDate(item.Month);
-            setIsChatOpen(true); // Open chatbot
-            console.log("item", item); 
-            setIsExpanded(false);
-        } 
-        if(selectedItem === item.ITEM_ID && selectedDate === item.Month) { 
-            setSelectedItem(null); 
-            setSelectedDate(null);
-            setSelectedChannel(null)
-            setSelectedCity(null)
-            setSelectedDistributor(null)
-            setSelectedSKU(null)
-            setIsChatOpen(false); // Close chatbot
-            console.log("De Selected Item ID:", item.ITEM_ID); 
-        } 
-        else { 
-            setSelectedItem(item.ITEM_ID); 
-            setSelectedChannel(item.Channel)
-            setSelectedCity(item.City)
-            setSelectedDistributor(item.Distributor)
-            setSelectedSKU(item.SKU)
-            setSelectedDate(item.Month);
-            setIsChatOpen(true); // Open chatbot
-            console.log("Selected Item ID:", item.ITEM_ID); 
-            setIsExpanded(false);
-        }
-    };
+  const handleRowClick = (item) => {
+    if (selectedItem === null) {
+      setSelectedItem(item.Item_Id);
+      setSelectedChannel(item.Channel)
+      setSelectedCity(item.City)
+      setSelectedDistributor(item.Distributor)
+      setSelectedSKU(item.SKU)
+      setSelectedDate(item.Month);
+      setIsChatOpen(true); // Open chatbot
+      console.log("item", item);
+      setIsExpanded(false);
+    }
+    if (selectedItem === item.ITEM_ID && selectedDate === item.Month) {
+      setSelectedItem(null);
+      setSelectedDate(null);
+      setSelectedChannel(null)
+      setSelectedCity(null)
+      setSelectedDistributor(null)
+      setSelectedSKU(null)
+      setIsChatOpen(false); // Close chatbot
+      console.log("De Selected Item ID:", item.ITEM_ID);
+    }
+    else {
+      setSelectedItem(item.ITEM_ID);
+      setSelectedChannel(item.Channel)
+      setSelectedCity(item.City)
+      setSelectedDistributor(item.Distributor)
+      setSelectedSKU(item.SKU)
+      setSelectedDate(item.Month);
+      setIsChatOpen(true); // Open chatbot
+      console.log("Selected Item ID:", item.ITEM_ID);
+      setIsExpanded(false);
+    }
+  };
 
   return (
     <div className="diagnosis-container2">
@@ -140,18 +140,18 @@ export default function ForecastAdjusted() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />
-          <button 
-            className="expand-btn" 
+          <button
+            className="expand-btn"
             onClick={toggleExpand}
             title={isExpanded ? "Collapse table" : "Expand table"}
-        >
+          >
             {isExpanded ? '✕' : '⛶'}
-        </button>
-        <button className="expand-btn"  onClick={fetchForecast1}>
+          </button>
+          <button className="expand-btn" onClick={fetchForecast1}>
             ↻
           </button>
         </div>
-        
+
         <table className="diagnosis-table">
           <thead>
             <tr>
@@ -174,7 +174,7 @@ export default function ForecastAdjusted() {
                 }
                 onClick={() => handleRowClick(row)}
               >
-                
+
                 <td>{row.Month}</td>
                 <td>{row.SKU}</td>
                 <td>{row.Actual_Forecast.toFixed(2)}</td>
@@ -194,16 +194,16 @@ export default function ForecastAdjusted() {
           </tbody>
         </table>
       </div>
-      <Chatbot 
-            isOpen={isChatOpen}
-            onClose={() => setIsChatOpen(false)}
-            selectedItem={selectedItem}
-            selectedDate={selectedDate}
-            selectedSKU={selectedSKU}
-            selectedCity={selectedCity}
-            selectedChannel={selectedChannel}
-            selectedDistributor={selectedDistributor}
-        />
+      <Chatbot
+        isOpen={isChatOpen}
+        onClose={() => setIsChatOpen(false)}
+        selectedItem={selectedItem}
+        selectedDate={selectedDate}
+        selectedSKU={selectedSKU}
+        selectedCity={selectedCity}
+        selectedChannel={selectedChannel}
+        selectedDistributor={selectedDistributor}
+      />
     </div>
   );
 }

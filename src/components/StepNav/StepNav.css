@@ -1,0 +1,68 @@
+/* ─── StepNav ─────────────────────────────────────────────────── */
+.mm-stepnav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: var(--mm-step-h);
+  background: var(--mm-text);
+  display: flex;
+  align-items: stretch;
+  z-index: 100;
+}
+
+.mm-stepnav-item {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  background: transparent;
+  color: rgba(255,255,255,0.4);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  border-right: 1px solid rgba(255,255,255,0.07);
+  transition: background 0.15s, color 0.15s;
+  padding: 0 12px;
+  white-space: nowrap;
+}
+
+.mm-stepnav-item:last-child { border-right: none; }
+
+.mm-stepnav-item:hover {
+  background: rgba(255,255,255,0.07);
+  color: rgba(255,255,255,0.75);
+}
+
+.mm-stepnav-item.done {
+  color: rgba(255,255,255,0.55);
+}
+
+.mm-stepnav-item.done:hover {
+  color: rgba(255,255,255,0.8);
+}
+
+.mm-stepnav-item.active {
+  background: var(--mm-accent);
+  color: #fff;
+}
+
+.mm-stepnav-item.active:hover {
+  background: var(--mm-accent);
+  opacity: 0.92;
+}
+
+.mm-stepnav-num {
+  font-size: 11px;
+  font-weight: 700;
+  opacity: 0.7;
+  min-width: 18px;
+  text-align: center;
+}
+
+.mm-stepnav-item.active .mm-stepnav-num { opacity: 1; }
+
+.mm-stepnav-label { font-size: 12px; }

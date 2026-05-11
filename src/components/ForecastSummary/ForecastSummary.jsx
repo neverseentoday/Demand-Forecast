@@ -19,11 +19,11 @@ export default function ForecastSummary() {
   const [selectedItem, setSelectedItem] = useState(null);
   const [selectedDate, setSelectedDate] = useState(null);
   const [isExpanded, setIsExpanded] = useState(false);
-  const NGROK_URL = "https://unescaped-tiresomely-doreatha.ngrok-free.dev"
+  const NGROK_URL = "https://reverend-promoter-scolding.ngrok-free.dev";
 
-    const toggleExpand = () => {
+  const toggleExpand = () => {
     setIsExpanded(!isExpanded);
-    };
+  };
 
   // useEffect(() => {
   //   fetch("data/forecast_2_months.csv") // ✅ Path to your CSV file
@@ -87,19 +87,19 @@ export default function ForecastSummary() {
 
   const handleRowClick = (item) => {
     if (selectedItem === null) {
-        setSelectedItem(item.Item_id);
-        setSelectedDate(item.Month)
-        console.log("Selected Item ID:", item.Item_id);
+      setSelectedItem(item.Item_id);
+      setSelectedDate(item.Month)
+      console.log("Selected Item ID:", item.Item_id);
     }
     if (selectedItem === item.Item_id && selectedDate === item.Month) {
-        setSelectedItem(null);
-        setSelectedDate(null)
-        console.log("De Selected Item ID:", item.Item_id);
+      setSelectedItem(null);
+      setSelectedDate(null)
+      console.log("De Selected Item ID:", item.Item_id);
     }
     else {
-        setSelectedItem(item.Item_id);
-        setSelectedDate(item.Month)
-        console.log("Selected Item ID:", item.Item_id);
+      setSelectedItem(item.Item_id);
+      setSelectedDate(item.Month)
+      console.log("Selected Item ID:", item.Item_id);
     }
   };
 
@@ -126,18 +126,18 @@ export default function ForecastSummary() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />
-          <button 
-              className="expand-btn" 
-              onClick={toggleExpand}
-              title={isExpanded ? "Collapse table" : "Expand table"}
+          <button
+            className="expand-btn"
+            onClick={toggleExpand}
+            title={isExpanded ? "Collapse table" : "Expand table"}
           >
-              {isExpanded ? '✕' : '⛶'}
+            {isExpanded ? '✕' : '⛶'}
           </button>
-          <button className="expand-btn"  onClick={fetchForecast}>
+          <button className="expand-btn" onClick={fetchForecast}>
             ↻
           </button>
         </div>
-        
+
         <table className="diagnosis-table">
           <thead>
             <tr>
@@ -160,7 +160,7 @@ export default function ForecastSummary() {
                 }
                 onClick={() => handleRowClick(row)}
               >
-                
+
                 <td>{row.Month}</td>
                 <td>{row.SKU}</td>
                 <td>{row.Forecast.toFixed(2)}</td>

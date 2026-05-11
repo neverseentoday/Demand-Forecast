@@ -1,0 +1,294 @@
+/* ─── TopNav Shell ────────────────────────────────────────────── */
+.mm-topnav {
+  height: var(--mm-top-h);
+  background: var(--mm-surface);
+  border-bottom: 1px solid var(--mm-border);
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  gap: 16px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  flex-shrink: 0;
+}
+
+/* ─── Logo ────────────────────────────────────────────────────── */
+.mm-topnav-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.mm-logo-mark {
+  width: 28px;
+  height: 28px;
+  background: var(--mm-text);
+  color: var(--mm-surface);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  flex-shrink: 0;
+}
+
+.mm-logo-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.mm-logo-name {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--mm-text);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.mm-logo-sub {
+  font-size: 9px;
+  color: var(--mm-text-hint);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+/* ─── Step breadcrumb ─────────────────────────────────────────── */
+.mm-topnav-steps {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+
+.mm-step {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.15s;
+  color: var(--mm-text-hint);
+  font-size: 11px;
+  font-weight: 500;
+  font-family: inherit;
+  white-space: nowrap;
+}
+
+.mm-step:hover {
+  background: var(--mm-bg);
+  color: var(--mm-text-muted);
+}
+
+.mm-step.done {
+  color: var(--mm-text-muted);
+}
+
+.mm-step.done:hover {
+  background: var(--mm-bg);
+}
+
+.mm-step.active {
+  background: var(--mm-text);
+  color: #fff;
+}
+
+.mm-step.active:hover {
+  background: var(--mm-text);
+}
+
+/* Dot indicator */
+.mm-step-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.5;
+  flex-shrink: 0;
+}
+
+.mm-step.active .mm-step-dot {
+  background: var(--mm-accent);
+  opacity: 1;
+  box-shadow: 0 0 0 2px rgba(232,89,60,0.25);
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+.mm-step.done .mm-step-dot {
+  opacity: 0;
+  width: 0;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { box-shadow: 0 0 0 2px rgba(232,89,60,0.25); }
+  50%       { box-shadow: 0 0 0 4px rgba(232,89,60,0.12); }
+}
+
+.mm-step-label { line-height: 1; }
+
+.mm-step-check {
+  font-size: 9px;
+  color: #4CAF50;
+}
+
+/* ─── Right side ──────────────────────────────────────────────── */
+.mm-topnav-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+  position: relative;
+}
+
+/* Agent status dots */
+.mm-agent-dots {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mm-agent-dot-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.mm-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--mm-border);
+  display: block;
+  transition: background 0.3s;
+}
+
+.mm-dot.active {
+  background: var(--dot-color, var(--mm-accent));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--dot-color, var(--mm-accent)) 20%, transparent);
+  animation: pulse-dot 1.5s ease-in-out infinite;
+}
+
+.mm-dot.done {
+  background: var(--dot-color, var(--mm-accent));
+}
+
+.mm-dot-label {
+  font-size: 10px;
+  color: var(--mm-text-hint);
+  font-weight: 500;
+}
+
+/* Filter button */
+.mm-filter-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--mm-border);
+  background: var(--mm-surface);
+  color: var(--mm-text-muted);
+  font-size: 12px;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.mm-filter-btn:hover {
+  border-color: var(--mm-text-muted);
+  color: var(--mm-text);
+}
+
+.mm-filter-btn.has-filters {
+  border-color: var(--mm-accent);
+  color: var(--mm-accent);
+}
+
+.mm-filter-badge {
+  background: var(--mm-accent);
+  color: #fff;
+  font-size: 9px;
+  font-weight: 700;
+  border-radius: 10px;
+  padding: 1px 5px;
+  line-height: 1.4;
+}
+
+/* Filter popover */
+.mm-filter-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 80px;
+  background: var(--mm-surface);
+  border: 1px solid var(--mm-border);
+  border-radius: 10px;
+  padding: 14px 16px;
+  width: 260px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+  z-index: 200;
+}
+
+.mm-filter-popover-title {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mm-text-hint);
+  margin-bottom: 12px;
+}
+
+.mm-filter-row {
+  margin-bottom: 10px;
+}
+
+.mm-filter-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--mm-text-muted);
+  margin-bottom: 4px;
+}
+
+.mm-filter-select {
+  width: 100%;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--mm-border);
+  background: var(--mm-bg);
+  color: var(--mm-text);
+  font-size: 12px;
+  font-family: inherit;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.mm-filter-select:focus {
+  border-color: var(--mm-accent);
+}
+
+/* Train button */
+.mm-train-btn {
+  padding: 6px 14px;
+  background: var(--mm-text);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity 0.15s;
+}
+
+.mm-train-btn:hover { opacity: 0.85; }

@@ -14,16 +14,17 @@ export default function DiagnosisTabs({ onDriverSelect, onTabChange, onReady }) 
   const [diagnosis, setDiagnosis] = useState([]);
   const [adjustments, setadjustments] = useState([]);
   const [message, setMessage] = useState("");
+  const [historyData, setHistoryData] = useState(null);
   const [showInsights, setShowInsights] = useState(false);
   const [itemId, setItemId] = useState("");
   const [hasLoadedOnce, setHasLoadedOnce] = useState(false);
-  const NGROK_URL = "https://unescaped-tiresomely-doreatha.ngrok-free.dev"
+  const NGROK_URL = "https://reverend-promoter-scolding.ngrok-free.dev"
 
-    useEffect(() => {
+  useEffect(() => {
     if (onTabChange) onTabChange(activeTab);
   }, [activeTab]);
 
-  
+
 
   useEffect(() => {
     const id = [
@@ -52,6 +53,10 @@ export default function DiagnosisTabs({ onDriverSelect, onTabChange, onReady }) 
       const data = await res.json();
       console.log("RESULT:", data);
 
+      if (data.history_data) {
+        setHistoryData(data.history_data);
+      }
+
       const regressor = data.regressor_agent?.[0] || {};
       setKeyDrivers((regressor.key_drivers || []).slice(0, 4));
       setSeasonality(regressor.seasonality || "");
@@ -67,7 +72,7 @@ export default function DiagnosisTabs({ onDriverSelect, onTabChange, onReady }) 
       console.error("Error:", err);
     }
   };
-  
+
   useEffect(() => {
     if (onReady) {
       onReady(() => fetchInsights());  // pass callable function
@@ -108,59 +113,65 @@ export default function DiagnosisTabs({ onDriverSelect, onTabChange, onReady }) 
       <div className="tabs-content">
 
         {/* Show button before fetching */}
-      {!showInsights && (
-        <div style={{ textAlign: "center", marginTop: "30px" }}>
-          <button
-            className="fetch-btn"
-            onClick={fetchInsights}
-          >
-            🔍 Get Insights
-          </button>
-        </div>
-      )}
+        {!showInsights && (
+          <div style={{ textAlign: "center", marginTop: "30px" }}>
+            <button
+              className="fetch-btn"
+              onClick={fetchInsights}
+            >
+              🔍 Get Insights
+            </button>
+          </div>
+        )}
 
         {showInsights && (
           <>
             {activeTab === "regressor" && (
-            <div className="tab-panel">
-              {/* --- Key Drivers --- */}
-              <div className="Key-drivers">
-                <h3>🚀 Key Drivers</h3>
-                <DriverCards
-                  keyDrivers={keyDrivers}
-                  onSelectDriver={onDriverSelect}
-                />
-              </div>
-
-              {/* --- Seasonality & Trend --- */}
-              <div className="analysis">
-                <div className="seasonality-trend">
-                  <h3>📊 Seasonality & Trend</h3>
-                  <p><strong>Seasonality:</strong> {seasonality || "N/A"}</p>
-                  <p><strong>Trend:</strong> {trend || "N/A"}</p>
+              <div className="tab-panel">
+                {/* --- Main Historical Chart --- */}
+                <div style={{ marginBottom: "24px" }}>
+                  <h3 style={{ marginBottom: "12px" }}>📈 Historical Sales Trend (33 Months)</h3>
+                  <DriverSalesChart itemId={itemId} initialData={historyData} />
                 </div>
 
-                {/* --- Anomalies --- */}
-                <div className="anomalies">
-                  <h3>⚠️ Anomalies</h3>
-                  {anomalies.length > 0 ? (
-                    <ul>
-                      {anomalies.map((a, i) => (
-                        <li key={i}>
-                          <strong>{a.Month} - {a.event}:</strong> {a.reason}
-                        </li>
-                      ))}
-                    </ul>
-                  ) : (
-                    <p>No anomalies detected.</p>
-                  )}
+                {/* --- Key Drivers --- */}
+                <div className="Key-drivers">
+                  <h3>🚀 Key Drivers</h3>
+                  <DriverCards
+                    keyDrivers={keyDrivers}
+                    onSelectDriver={onDriverSelect}
+                  />
+                </div>
+
+                {/* --- Seasonality & Trend --- */}
+                <div className="analysis">
+                  <div className="seasonality-trend">
+                    <h3>📊 Seasonality & Trend</h3>
+                    <p><strong>Seasonality:</strong> {seasonality || "N/A"}</p>
+                    <p><strong>Trend:</strong> {trend || "N/A"}</p>
+                  </div>
+
+                  {/* --- Anomalies --- */}
+                  <div className="anomalies">
+                    <h3>⚠️ Anomalies</h3>
+                    {anomalies.length > 0 ? (
+                      <ul>
+                        {anomalies.map((a, i) => (
+                          <li key={i}>
+                            <strong>{a.Month} - {a.event}:</strong> {a.reason}
+                          </li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <p>No anomalies detected.</p>
+                    )}
+                  </div>
                 </div>
               </div>
-            </div>
-          )}
+            )}
           </>
         )}
-        
+
 
         {activeTab === "diagnosis" && (
           <div className="tab-panel">
@@ -173,7 +184,7 @@ export default function DiagnosisTabs({ onDriverSelect, onTabChange, onReady }) 
                   {diagnosis.map((item, index) => (
                     <div key={index} className="diagnosis-card">
                       <h4 className="month">📅 {item.Month}</h4>
-                      
+
                       {/* Metrics Row */}
                       <div className="metrics-row">
                         <div className="metric-item">
@@ -187,13 +198,12 @@ export default function DiagnosisTabs({ onDriverSelect, onTabChange, onReady }) 
                         <div className="metric-item">
                           <span className="metric-label">Deviation</span>
                           <span
-                            className={`metric-value deviation-badge ${
-                              item.DeviationPct > 0
-                                ? "positive"
-                                : item.DeviationPct < 0
+                            className={`metric-value deviation-badge ${item.DeviationPct > 0
+                              ? "positive"
+                              : item.DeviationPct < 0
                                 ? "negative"
                                 : "neutral"
-                            }`}
+                              }`}
                           >
                             {item.DeviationPct > 0 ? "↑" : item.DeviationPct < 0 ? "↓" : "−"} {Math.abs(item.DeviationPct).toFixed(2)}%
                           </span>
@@ -206,7 +216,7 @@ export default function DiagnosisTabs({ onDriverSelect, onTabChange, onReady }) 
                           <div className="type-container">
                             <span className="info-label">Type:</span>
                             <span className={`type-badge ${item.Type.toLowerCase().replace(' ', '-')}`}>
-                              {item.Forecast>item.Actual ? "📈 Over Forecasting" : "📉 Under Forecasting"}
+                              {item.Forecast > item.Actual ? "📈 Over Forecasting" : "📉 Under Forecasting"}
                             </span>
                           </div>
                           <div className="drivers-wrapper">
